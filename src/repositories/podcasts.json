@@ -10,5 +10,36 @@
         "episode": "Nutrition Basics",
         "videoId": "67890",
         "categories": ["Health", "Nutrition"]
+    },
+    {
+        "podcastName": "History Uncovered",
+        "episode": "The Roman Empire",
+        "videoId": "54321",
+        "categories": ["History", "Ancient Civilizations"]
+    },
+    {
+        "podcastName": "Science Today",
+        "episode": "Quantum Physics Explained",
+        "videoId": "98765",
+        "categories": ["Science", "Physics"]
+    },
+    {
+        "podcastName": "Travel Diaries",
+        "episode": "Exploring Japan",
+        "videoId": "11223",
+        "categories": ["Travel", "Culture"]
+    },
+    {
+        "podcastName": "Financial Freedom",
+        "episode": "Investing 101",
+        "videoId": "44556",
+        "categories": ["Finance", "Investing"]
+    },
+    {
+        "podcastName": "Culinary Adventures",
+        "episode": "Baking Basics",
+        "videoId": "77889",
+        "categories": ["Food", "Cooking"]
     }
+    
 ]
