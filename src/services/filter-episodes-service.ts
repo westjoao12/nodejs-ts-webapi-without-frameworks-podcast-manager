@@ -1,5 +1,7 @@
 import { IncomingMessage, ServerResponse } from "http";
 import { repositoryPodcast } from "../repositories/podcasts-repository";
+import { StatusCode } from "../utils/status-code";
+import { ContentType } from "../utils/content-type";
 
 export const serviceFilterEpisodes = async (req: IncomingMessage, res: ServerResponse) => {
 
@@ -11,7 +13,7 @@ export const serviceFilterEpisodes = async (req: IncomingMessage, res: ServerRes
     console.log(`param p: ${p}`);
 
     if (!p) {
-        res.writeHead(400, {'Content-Type': 'application/json'});
+        res.writeHead(StatusCode.NOT_FOUND, {'Content-Type': ContentType.JSON});
         res.end(JSON.stringify({ error: 'Parameter "p" is required' }));
         return;
     }
