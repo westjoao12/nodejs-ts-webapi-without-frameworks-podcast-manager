@@ -2,11 +2,11 @@ import { IncomingMessage, ServerResponse } from "http";
 import { repositoryPodcast } from "../repositories/podcasts-repository";
 import { StatusCode } from "../utils/status-code";
 import { ContentType } from "../utils/content-type";
-import { FilterPodCastModel } from "../models/filter-podcast-model";
+import { PodcastTransferModel } from "../models/podcast-transfer-model";
 
-export const serviceFilterEpisodes = async (req: IncomingMessage, res: ServerResponse) : Promise<FilterPodCastModel> => {
+export const serviceFilterEpisodes = async (req: IncomingMessage, res: ServerResponse) : Promise<PodcastTransferModel> => {
 
-    let responseFormat: FilterPodCastModel = {
+    let responseFormat: PodcastTransferModel = {
         statusCode: 0,
         body: [],
     };
@@ -28,12 +28,9 @@ export const serviceFilterEpisodes = async (req: IncomingMessage, res: ServerRes
 
     const data = await repositoryPodcast(p);
 
-    if(data.length > 0) {
-        responseFormat.statusCode = StatusCode.OK;
-        responseFormat.body = data;
-    }else{
-        responseFormat.statusCode = StatusCode.NOT_FOUND;
-        responseFormat.body = [];
+    responseFormat = {
+        statusCode: data.length > 0 ? StatusCode.OK : StatusCode.NO_CONTENT,
+        body: data,
     }
 
     return responseFormat;
